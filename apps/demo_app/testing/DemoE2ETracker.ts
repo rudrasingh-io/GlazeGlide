@@ -11,6 +11,7 @@ import {
     type GazePoint,
     type WebcamETLightConfig,
 } from '@lib/types';
+import type { FaceLandmarkerResult } from '@lib/face/FaceLandmarkerAdapter';
 import { getDemoE2EConfig, isDemoE2EMode } from './e2eConfig';
 
 type SupportedImage = ImageData | HTMLImageElement | HTMLCanvasElement | HTMLVideoElement;
@@ -44,7 +45,7 @@ export class DemoE2ETracker {
         return this.state === TrackerState.Calibrated;
     }
 
-    detectFace(image: SupportedImage): FaceDetectionResult | null {
+    detectFace(image: SupportedImage): FaceLandmarkerResult | null {
         if (this.state === TrackerState.Uninitialized) {
             throw new Error('Tracker has not been initialized.');
         }
@@ -197,11 +198,12 @@ export class DemoE2ETracker {
         return false;
     }
 
-    private createSyntheticDetection(width: number, height: number): FaceDetectionResult {
+    private createSyntheticDetection(width: number, height: number): FaceLandmarkerResult {
         const boxWidth = width * 0.44;
         const boxHeight = height * 0.58;
+        // Center the face more accurately to pass the 30%-70% environmental readiness check
         const boxX = (width - boxWidth) / 2;
-        const boxY = height * 0.16;
+        const boxY = (height - boxHeight) / 2;
         const keypoints = this.createSyntheticKeypoints(boxX, boxY, boxWidth, boxHeight);
 
         return {
@@ -213,6 +215,15 @@ export class DemoE2ETracker {
             },
             confidence: 0.99,
             keypoints,
+            allLandmarks: [], // mock
+            headPose: {
+                yaw: 0,
+                pitch: 0,
+                roll: 0,
+                translationX: 0,
+                translationY: 0,
+                translationZ: 50
+            }
         };
     }
 

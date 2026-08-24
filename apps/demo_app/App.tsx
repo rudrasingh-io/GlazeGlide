@@ -13,6 +13,9 @@ import { FaceOverlay } from './components/FaceOverlay';
 import { ClickAccuracyOverlay, ClickAccuracyLine } from './components/ClickAccuracyOverlay';
 import { Settings } from './components/Settings';
 import { DeviceWarningBanner } from './components/DeviceWarningBanner';
+import { EnvironmentalReadiness } from './components/EnvironmentalReadiness';
+import { evaluateEnvironmentalReadiness } from './utils/environmentalReadiness';
+
 import { getDemoE2EConfig, isDemoE2EMode, shouldRenderFullApp } from './testing/e2eConfig';
 import { DemoE2ETracker } from './testing/DemoE2ETracker';
 import { DemoE2EStaticHarness } from './testing/DemoE2EStaticHarness';
@@ -609,6 +612,13 @@ export const App: React.FC = () => {
     };
 
     const handleStartCalibration = () => {
+        const { isReady, notReadyReason } = evaluateEnvironmentalReadiness(isPreviewStarted, videoResolution, faceDetection);
+
+        if (!isReady) {
+            setError(notReadyReason ?? 'Environment not ready for calibration.');
+            return;
+        }
+
         setIsCalibrating(true);
         setError(null);
         setClickLines([]);
@@ -1071,6 +1081,16 @@ export const App: React.FC = () => {
                                 </div>
                             </div>
                         )}
+                        {/* Environmental Readiness */}
+                        {!isCalibrating && !isTracking && trackerState !== TrackerState.Uninitialized && trackerState !== TrackerState.Error && (
+                            <EnvironmentalReadiness 
+                                isPreviewStarted={isPreviewStarted}
+                                videoDimensions={videoResolution}
+                                webcamFps={webcamFps}
+                                faceDetection={faceDetection}
+                            />
+                        )}
+
                     </div>
 
                     {/* Main area - webcam and controls */}
@@ -1140,7 +1160,19 @@ export const App: React.FC = () => {
                                     deviceId={selectedDeviceId}
                                     videoRef={videoRef}
                                     onError={handleWebcamError}
-                                    onStreamReady={() => setDeviceRefreshKey(k => k + 1)}
+                                    onStreamReady={(stream) => {
+                                        setDeviceRefreshKey(k => k + 1);
+                                        const videoTrack = stream.getVideoTracks()[0];
+                                        if (videoTrack) {
+                                            const settings = videoTrack.getSettings();
+                                            if (settings.frameRate) {
+                                                setWebcamFps(Math.round(settings.frameRate));
+                                            }
+                                        }
+                                    }}
+                                    onResolutionDetected={(requested, actual) => {
+                                        setVideoResolution({ width: actual.width, height: actual.height });
+                                    }}
                                     maxResolution={maxResolution}
                                 />
                             )}
