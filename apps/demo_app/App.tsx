@@ -11,6 +11,7 @@ import { CalibrationOverlay } from './components/CalibrationOverlay';
 import { GazeVisualization } from './components/GazeVisualization';
 import { FaceOverlay } from './components/FaceOverlay';
 import { ClickAccuracyOverlay, ClickAccuracyLine } from './components/ClickAccuracyOverlay';
+import { GazeInteraction } from './components/GazeInteraction';
 import { Settings } from './components/Settings';
 import { DeviceWarningBanner } from './components/DeviceWarningBanner';
 import { EnvironmentalReadiness } from './components/EnvironmentalReadiness';
@@ -1286,6 +1287,13 @@ export const App: React.FC = () => {
             )}
 
             <ClickAccuracyOverlay lines={clickLines} isTracking={isTracking} />
+
+            <GazeInteraction 
+                rawGaze={gaze} 
+                isTracking={isTracking} 
+                isCalibrating={isCalibrating} 
+                noFaceDetected={noFaceDetected} 
+            />
 
             {/* Gaze visualization */}
             <GazeVisualization
