@@ -2,21 +2,21 @@
 
 ## Privacy-First Design
 
-RealEye Webcam EyeTracker Light Open is designed with privacy as a core principle:
+Glaze Glide is designed with privacy as a core principle:
 
 - **All processing is local** — face detection, landmark extraction, feature computation, and gaze prediction happen entirely in your browser.
 - **No data exfiltration** — no video frames, model parameters, predictions, or telemetry are sent to any external server.
 - **Opt-in camera access** — the demo app requests camera permissions only after an explicit user click (the "Start Camera" button). The library itself does not auto-start cameras.
 - **No network dependencies** — MediaPipe models are hosted locally; no CDN or remote model loading.
 
-For more details, see the [User Manual](USER_MANUAL.md#frequently-asked-questions) FAQ section.
+For more details, see the [User Manual](USER_MANUAL.md) FAQ section.
 
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability, please report it responsibly:
 
 1. **Do not open a public issue** — security reports should be handled privately.
-2. **Email** — contact the maintainers at [contact@realeye.io](mailto:contact@realeye.io).
+2. **Private Vulnerability Reporting** — please use the repository's built-in Private Vulnerability Reporting feature to disclose any issues directly to the maintainers.
 3. **Include** — a description of the vulnerability, steps to reproduce, and any suggested mitigations.
 4. **Response time** — we aim to acknowledge reports within 48 hours and provide a fix within 14 days for critical issues.
 

@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### 🎉 Initial Open Source Release
 
-**Public v1.0.0 of RealEye Webcam EyeTracker Light Open — browser-based eye tracking with zero setup.**
+**Public v1.0.0 of Glaze Glide (based on the upstream browser-based eye tracking library) — browser-based eye tracking with zero setup.**
 
 #### ✨ Features
 
@@ -23,7 +23,7 @@ All notable changes to this project will be documented in this file.
 - **Responsive layout** — two-column sidebar collapses to a single column on smaller screens
 - **Tap feedback** — `hover: none` media query support for touch-only devices
 
-#### 📦 Published on npm
+#### 📦 Published on npm (Upstream)
 
 - Package: `@realeye-io/webcam-eyetracker-light-open`
 - License: dual-licensed under AGPL/commercial terms

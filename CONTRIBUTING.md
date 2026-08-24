@@ -1,6 +1,6 @@
-# Contributing to RealEye Webcam EyeTracker Light Open
+# Contributing to Glaze Glide
 
-Thank you for contributing to **@realeye-io/webcam-eyetracker-light-open**!
+Thank you for contributing to **Glaze Glide**!
 
 This guide covers how to set up the development environment, run tests, and submit pull requests.
 
@@ -15,7 +15,7 @@ This guide covers how to set up the development environment, run tests, and subm
 
 ## 📖 Project Overview
 
-RealEye Webcam EyeTracker Light Open is a pure-TypeScript, browser-based webcam eye-tracker. Key constraints:
+Glaze Glide is a pure-TypeScript, browser-based webcam eye-tracker application. Key constraints:
 
 - **Library in `lib/`** — Core eye-tracking code (no external eye-tracking libraries)
 - **Demo in `apps/demo_app/`** — React app showcasing the library ([demo docs](apps/demo_app/demo_app.md))
@@ -39,11 +39,11 @@ If you are contributing on behalf of an employer, client, university, or other o
 
 ```bash
 # Clone & install
-git clone https://github.com/RealEye-io/webcam-eyetracker-light-open.git
-cd webcam-eyetracker-light-open
+git clone <your-glaze-glide-repo-url>
+cd glaze-glide
 npm install
 
-# Start the demo (hot-reload)
+# Start the application (hot-reload)
 npm run dev
 
 # Build library + demo
@@ -101,7 +101,7 @@ npm run typecheck      # TypeScript type checking (no emit)
 
 ```bash
 npm run build          # Build library + demo
-npm run build:lib      # Compile library only (for npm publish)
+npm run build:lib      # Compile library only
 npm run build:demo     # Production demo build
 ```
 
@@ -161,4 +161,4 @@ If you discover a security vulnerability, please follow our [Security Policy](SE
 
 ---
 
-*Questions? Open an [issue](https://github.com/RealEye-io/webcam-eyetracker-light-open/issues) or join the discussion!*
+*Questions? Open an issue or join the discussion on our repository!*

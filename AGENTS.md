@@ -1,8 +1,8 @@
-# RealEye Webcam EyeTracker Light Open - AI Agent Instructions
+# Glaze Glide - AI Agent Instructions
 
 Version 1.0.0
 
-This `AGENTS.md` contains the project-level rules for the RealEye Webcam EyeTracker Light Open repository.
+This `AGENTS.md` contains the project-level rules for the Glaze Glide repository.
 Project documentation lives in `README.md` and app docs under `apps/<app_name>_app/<app_name>_app.md`.
 
 ## Mandatory Reading
