@@ -909,7 +909,7 @@ export const App: React.FC = () => {
                         </div>
 
                         <h1>
-                            Gaze Glider
+                            Glaze Glide
                         </h1>
                         <p>
                             A webcam eye-tracker running in your browser that provides on-screen gaze coordinates.
@@ -1252,10 +1252,6 @@ export const App: React.FC = () => {
                     </div>
                 </div>
             </main>
-
-            <footer className="footer" aria-label="App attribution">
-                Gaze Glider v{__APP_VERSION__} · Powered by <a href="https://www.realeye.io/" target="_blank" rel="noopener noreferrer" title="Online Research Platform with Webcam Eye-Tracking">RealEye</a> · <a href="https://github.com/RealEye-io/webcam-eyetracker-light-open" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </footer>
 
             {/* Calibration overlay */}
             {isCalibrating && (

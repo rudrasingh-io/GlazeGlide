@@ -9,8 +9,8 @@ test.describe('Webcam ET Light demo smoke', () => {
     test('loads the demo with deterministic virtual cameras', async ({ page, demoApp }) => {
         await demoApp.goto();
         await demoApp.waitForTrackerReady();
-
-        await expect(page.getByRole('heading', { name: 'Gaze Glider' })).toBeVisible();
+        await expect(page).toHaveTitle(/Glaze Glide/);
+        await expect(page.getByRole('heading', { name: 'Glaze Glide' })).toBeVisible();
         await expect(page.getByTestId('tracker-status-bar')).toBeVisible();
         await expect(page.getByTestId('webcam-container')).toBeVisible();
         await expect(page.getByTestId('webcam-select')).toBeVisible();

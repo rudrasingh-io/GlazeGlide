@@ -21,7 +21,7 @@ test.describe('Demo app UI completeness', () => {
         await demoApp.waitForTrackerReady();
 
         // Header
-        await expect(page.getByRole('heading', { name: 'Gaze Glider' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Glaze Glide' })).toBeVisible();
         await expect(page.getByTestId('tracker-status-bar')).toBeVisible();
 
         // Status dot (empty span with CSS sizing, so check for existence + attribute instead of visibility)
@@ -29,11 +29,6 @@ test.describe('Demo app UI completeness', () => {
         await expect(statusDot).toHaveCount(1);
         await expect(statusDot).toHaveAttribute('data-state', /(ready|calibrated)/);
 
-        // Version in footer
-        const footer = page.locator('footer');
-        await expect(footer).toBeVisible();
-        const footerText = await footer.textContent();
-        expect(footerText).toMatch(/v\d+\.\d+\.\d+/);
 
         // Camera selector
         await expect(page.getByTestId('webcam-selector')).toBeVisible();

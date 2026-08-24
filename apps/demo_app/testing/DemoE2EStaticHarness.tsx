@@ -526,7 +526,7 @@ export const DemoE2EStaticHarness: React.FC<{ appVersion: string }> = ({ appVers
                         <div className="header-top">
                         </div>
 
-                        <h1>Gaze Glider</h1>
+                        <h1>Glaze Glide</h1>
                         <p>
                             Lightweight browser-based eye tracking that runs entirely locally with MediaPipe face detection,
                             ridge regression, and CSS-pixel gaze output.
@@ -759,10 +759,6 @@ export const DemoE2EStaticHarness: React.FC<{ appVersion: string }> = ({ appVers
                     )}
                 </div>
             </main>
-
-            <footer className="footer" aria-label="App attribution">
-                Gaze Glider v{appVersion} · Powered by <a href="https://www.realeye.io/" target="_blank" rel="noopener noreferrer" title="Online Research Platform with Webcam Eye-Tracking">RealEye</a> Sp. z o. o.
-            </footer>
 
             {isCalibrating && (
                 <DemoE2ECalibrationOverlay

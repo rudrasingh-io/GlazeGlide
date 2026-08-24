@@ -55,7 +55,7 @@ module.exports = (env, argv) => {
     plugins: [
         new HtmlWebpackPlugin({
             template: './apps/demo_app/index.html',
-            title: 'Gaze Glider',
+            title: 'Glaze Glide',
             // Inject <base> tag for GitHub Pages project sites
             base: argv.mode === 'production' ? repoBasePath + '/' : '/',
         }),
