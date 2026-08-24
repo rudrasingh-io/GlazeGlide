@@ -913,57 +913,75 @@ export const App: React.FC = () => {
 
     return (
         <div className="app-container" style={{ backgroundColor }}>
-            <header className="header">
+            <header className="header" style={{ 
+                background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #4338ca 100%)', 
+                color: '#fff',
+                borderBottom: 'none',
+                boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
+            }}>
                 <div className="header-inner">
                     <div className="header-copy">
                         <div className="header-top">
                         </div>
 
-                        <h1>
+                        <h1 style={{ 
+                            fontSize: '2.5rem', 
+                            fontWeight: 800, 
+                            letterSpacing: '-0.03em', 
+                            margin: 0, 
+                            background: 'linear-gradient(90deg, #60a5fa, #38bdf8)', 
+                            WebkitBackgroundClip: 'text', 
+                            WebkitTextFillColor: 'transparent',
+                            textShadow: '0px 2px 10px rgba(96, 165, 250, 0.3)'
+                        }}>
                             Glaze Glide
                         </h1>
-                        <p>
+                        <p style={{ color: '#e2e8f0', fontSize: '15px', lineHeight: 1.6, marginTop: '4px', maxWidth: '600px' }}>
                             A webcam eye-tracker running in your browser that provides on-screen gaze coordinates.
                             Works with any regular camera — laptop, USB, or mobile. Everything runs locally on your device.
                         </p>
 
-                        <div className="header-badges" aria-label="Key product highlights">
-                            <span className="header-badge">Light version</span>
-                            <span className="header-badge">Local-only processing</span>
-                            <span className="header-badge">Any camera: laptop, USB, mobile</span>
-                            <span className="header-badge">17-point calibration</span>
+                        <div className="header-badges" aria-label="Key product highlights" style={{ marginTop: '8px', gap: '8px' }}>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 12px', borderRadius: '999px', fontSize: '12px', backdropFilter: 'blur(10px)', background: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(56, 189, 248, 0.5)', color: '#bae6fd', fontWeight: 600 }}>Light version</span>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 12px', borderRadius: '999px', fontSize: '12px', backdropFilter: 'blur(10px)', background: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(255, 255, 255, 0.2)', color: '#f8fafc', fontWeight: 600 }}>Local-only processing</span>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 12px', borderRadius: '999px', fontSize: '12px', backdropFilter: 'blur(10px)', background: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(255, 255, 255, 0.2)', color: '#f8fafc', fontWeight: 600 }}>Any camera: laptop, USB, mobile</span>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 12px', borderRadius: '999px', fontSize: '12px', backdropFilter: 'blur(10px)', background: 'rgba(15, 23, 42, 0.6)', border: '1px solid rgba(255, 255, 255, 0.2)', color: '#f8fafc', fontWeight: 600 }}>17-point calibration</span>
                         </div>
                     </div>
 
-                    <aside className="header-card" aria-label="Live configuration summary">
-                        <span className="header-card-eyebrow">Live summary</span>
+                    <aside className="header-card" aria-label="Live configuration summary" style={{ 
+                        background: 'rgba(255, 255, 255, 0.95)', 
+                        border: '1px solid rgba(255,255,255,0.2)', 
+                        boxShadow: '0 8px 32px rgba(0,0,0,0.15)' 
+                    }}>
+                        <span className="header-card-eyebrow" style={{ color: '#64748b' }}>Live summary</span>
                         <div className="header-card-grid">
-                            <div className="header-card-item">
-                                <span>Status</span>
-                                <strong>{STATUS_LABELS[trackerState]}</strong>
+                            <div className="header-card-item" style={{ background: '#f8fafc', borderColor: '#e2e8f0' }}>
+                                <span style={{ color: '#64748b' }}>Status</span>
+                                <strong style={{ color: '#0f172a' }}>{STATUS_LABELS[trackerState]}</strong>
                             </div>
-                            <div className="header-card-item">
-                                <span>Inference</span>
-                                <strong>{delegate === 'GPU' ? 'GPU / WebGL' : 'CPU / WASM'}</strong>
+                            <div className="header-card-item" style={{ background: '#f8fafc', borderColor: '#e2e8f0' }}>
+                                <span style={{ color: '#64748b' }}>Inference</span>
+                                <strong style={{ color: '#0f172a' }}>{delegate === 'GPU' ? 'GPU / WebGL' : 'CPU / WASM'}</strong>
                             </div>
-                            <div className="header-card-item">
-                                <span>Face mode</span>
-                                <strong>{runningMode}</strong>
+                            <div className="header-card-item" style={{ background: '#f8fafc', borderColor: '#e2e8f0' }}>
+                                <span style={{ color: '#64748b' }}>Face mode</span>
+                                <strong style={{ color: '#0f172a' }}>{runningMode}</strong>
                             </div>
-                            <div className="header-card-item">
-                                <span>Max res</span>
-                                <strong>{maxResolution}</strong>
+                            <div className="header-card-item" style={{ background: '#f8fafc', borderColor: '#e2e8f0' }}>
+                                <span style={{ color: '#64748b' }}>Max res</span>
+                                <strong style={{ color: '#0f172a' }}>{maxResolution}</strong>
                             </div>
                             {isTracking && clickAccuracyStats != null && (
-                                <div className="header-card-item header-card-item-accent">
-                                    <span>Click vs Gaze Accuracy</span>
-                                    <strong>{clickAccuracyStats.average.toFixed(1)} px</strong>
-                                    <span className="header-card-item-detail">Average of {clickAccuracyStats.count} click{clickAccuracyStats.count !== 1 ? 's' : ''}</span>
+                                <div className="header-card-item header-card-item-accent" style={{ background: '#eff6ff', borderColor: '#3b82f6' }}>
+                                    <span style={{ color: '#3b82f6' }}>Click vs Gaze Accuracy</span>
+                                    <strong style={{ color: '#1e3a8a' }}>{clickAccuracyStats.average.toFixed(1)} px</strong>
+                                    <span className="header-card-item-detail" style={{ color: '#60a5fa' }}>Average of {clickAccuracyStats.count} click{clickAccuracyStats.count !== 1 ? 's' : ''}</span>
                                 </div>
                             )}
                         </div>
-                        <div className="header-card-note">
-                            <span className="header-card-note-dot" aria-hidden="true" />
+                        <div className="header-card-note" style={{ color: '#475569' }}>
+                            <span className="header-card-note-dot" aria-hidden="true" style={{ backgroundColor: '#3b82f6', boxShadow: '0 0 0 4px rgba(59, 130, 246, 0.2)' }} />
                             {isTracking ? (
                                 <span>💡 Click anywhere on screen to measure click accuracy</span>
                             ) : (
@@ -973,6 +991,57 @@ export const App: React.FC = () => {
                     </aside>
                 </div>
             </header>
+
+            <div style={{
+                display: 'flex',
+                justifyContent: 'center',
+                gap: '32px',
+                padding: '12px 24px',
+                background: 'linear-gradient(90deg, #f0f4f8, #e0eaf5)',
+                borderBottom: '1px solid #d1dfea',
+                fontSize: '13px',
+                fontWeight: 600,
+                color: '#334155',
+                boxShadow: '0 2px 4px rgba(0,0,0,0.03)',
+                width: '100%'
+            }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ 
+                        display: 'inline-block',
+                        width: '10px', height: '10px', borderRadius: '50%',
+                        backgroundColor: isPreviewStarted ? '#10b981' : '#cbd5e1',
+                        boxShadow: isPreviewStarted ? '0 0 8px rgba(16, 185, 129, 0.6)' : 'none'
+                    }} />
+                    <span>CAMERA: <span style={{ color: isPreviewStarted ? '#059669' : '#64748b' }}>{isPreviewStarted ? 'Ready' : 'Off'}</span></span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ 
+                        display: 'inline-block',
+                        width: '10px', height: '10px', borderRadius: '50%',
+                        backgroundColor: !noFaceDetected ? '#3b82f6' : '#cbd5e1',
+                        boxShadow: !noFaceDetected ? '0 0 8px rgba(59, 130, 246, 0.6)' : 'none'
+                    }} />
+                    <span>FACE: <span style={{ color: !noFaceDetected ? '#2563eb' : '#64748b' }}>{!noFaceDetected ? 'Detected' : 'Not Detected'}</span></span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ 
+                        display: 'inline-block',
+                        width: '10px', height: '10px', borderRadius: '50%',
+                        backgroundColor: trackerState === TrackerState.Calibrated ? '#8b5cf6' : '#cbd5e1',
+                        boxShadow: trackerState === TrackerState.Calibrated ? '0 0 8px rgba(139, 92, 246, 0.6)' : 'none'
+                    }} />
+                    <span>CALIBRATION: <span style={{ color: trackerState === TrackerState.Calibrated ? '#7c3aed' : '#64748b' }}>{trackerState === TrackerState.Calibrated ? 'Calibrated' : 'Not Calibrated'}</span></span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ 
+                        display: 'inline-block',
+                        width: '10px', height: '10px', borderRadius: '50%',
+                        backgroundColor: isTracking ? '#ec4899' : '#cbd5e1',
+                        boxShadow: isTracking ? '0 0 8px rgba(236, 72, 153, 0.6)' : 'none'
+                    }} />
+                    <span>TRACKING: <span style={{ color: isTracking ? '#db2777' : '#64748b' }}>{isTracking ? 'Active' : 'Inactive'}</span></span>
+                </div>
+            </div>
 
             <main className="main-content">
                 {/* Mobile device warning banner */}
@@ -1334,6 +1403,18 @@ export const App: React.FC = () => {
                     )}
                 </div>
             )}
+            <footer style={{
+                padding: '16px',
+                textAlign: 'center',
+                fontSize: '13px',
+                fontWeight: 500,
+                color: '#fff',
+                background: 'linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%)',
+                marginTop: 'auto',
+                boxShadow: '0 -4px 20px rgba(0,0,0,0.05)'
+            }}>
+                <span style={{ opacity: 0.9 }}>Glaze Glide &middot; Webcam Eye Tracking &middot; v1.1.0</span>
+            </footer>
         </div>
     );
 };

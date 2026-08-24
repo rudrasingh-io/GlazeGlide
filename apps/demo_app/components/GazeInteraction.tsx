@@ -78,6 +78,45 @@ export const GazeInteraction: React.FC<GazeInteractionProps> = ({
 
     return (
         <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 10000 }}>
+            {/* Gaze Interaction Status Panel */}
+            <div style={{
+                position: 'absolute',
+                top: '20px',
+                right: '20px',
+                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                padding: '12px 16px',
+                borderRadius: '8px',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                border: '1px solid #e0e0e0',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+                minWidth: '180px',
+                fontFamily: 'system-ui, -apple-system, sans-serif'
+            }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', fontWeight: 600, color: '#333' }}>
+                    <span>Gaze Interaction</span>
+                    <span style={{ color: targetActivated ? '#4caf50' : '#ffa000', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        {targetActivated ? '● Active' : '○ Waiting'}
+                    </span>
+                </div>
+                
+                <div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#666', marginBottom: '4px' }}>
+                        <span>Dwell</span>
+                        <span>{Math.round(dwellProgress * 100)}%</span>
+                    </div>
+                    <div style={{ width: '100%', height: '6px', backgroundColor: '#eee', borderRadius: '3px', overflow: 'hidden' }}>
+                        <div style={{ 
+                            width: `${dwellProgress * 100}%`, 
+                            height: '100%', 
+                            backgroundColor: targetActivated ? '#4caf50' : '#2196f3',
+                            transition: 'width 0.1s linear, background-color 0.3s'
+                        }} />
+                    </div>
+                </div>
+            </div>
+
             {/* Test Target */}
             <div 
                 data-testid="gaze-test-target"
@@ -87,28 +126,42 @@ export const GazeInteraction: React.FC<GazeInteractionProps> = ({
                     left: targetRect.x,
                     width: targetRect.width,
                     height: targetRect.height,
-                    backgroundColor: targetActivated ? '#4caf50' : 'rgba(255, 255, 255, 0.8)',
-                    border: '2px solid #333',
-                    borderRadius: '8px',
+                    backgroundColor: targetActivated ? 'rgba(76, 175, 80, 0.9)' : 'rgba(255, 255, 255, 0.95)',
+                    border: targetActivated ? '2px solid #4caf50' : '2px solid #e0e0e0',
+                    borderRadius: '12px',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
-                    transition: 'background-color 0.3s'
+                    boxShadow: targetActivated ? '0 8px 16px rgba(76, 175, 80, 0.2)' : '0 4px 12px rgba(0,0,0,0.08)',
+                    transition: 'all 0.3s ease',
+                    backdropFilter: 'blur(4px)'
                 }}
             >
-                <span style={{ fontWeight: 'bold', color: targetActivated ? 'white' : '#333' }}>
-                    {targetActivated ? 'Target activated!' : 'GAZE TEST TARGET'}
+                <span style={{ 
+                    fontSize: '11px', 
+                    textTransform: 'uppercase', 
+                    letterSpacing: '0.5px',
+                    color: targetActivated ? 'rgba(255,255,255,0.9)' : '#888',
+                    marginBottom: '4px'
+                }}>
+                    Gaze Target
+                </span>
+                <span style={{ 
+                    fontWeight: 600, 
+                    fontSize: '14px',
+                    color: targetActivated ? 'white' : '#333' 
+                }}>
+                    {targetActivated ? 'Activated!' : 'Look Here'}
                 </span>
                 
                 {/* Dwell Progress Bar */}
                 <div style={{
-                    width: '80%',
-                    height: '10px',
-                    backgroundColor: '#e0e0e0',
-                    marginTop: '10px',
-                    borderRadius: '5px',
+                    width: '70%',
+                    height: '6px',
+                    backgroundColor: targetActivated ? 'rgba(255,255,255,0.3)' : '#f0f0f0',
+                    marginTop: '12px',
+                    borderRadius: '3px',
                     overflow: 'hidden'
                 }}>
                     <div 
@@ -116,13 +169,10 @@ export const GazeInteraction: React.FC<GazeInteractionProps> = ({
                         style={{
                             width: `${dwellProgress * 100}%`,
                             height: '100%',
-                            backgroundColor: '#2196f3',
-                            transition: 'width 0.1s linear'
+                            backgroundColor: targetActivated ? 'white' : '#2196f3',
+                            transition: 'width 0.1s linear, background-color 0.3s'
                         }} 
                     />
-                </div>
-                <div style={{ fontSize: '12px', marginTop: '4px', color: targetActivated ? 'white' : '#666' }}>
-                    {Math.round(dwellProgress * 100)}%
                 </div>
             </div>
 
@@ -134,13 +184,15 @@ export const GazeInteraction: React.FC<GazeInteractionProps> = ({
                         position: 'absolute',
                         top: smoothedGaze.y,
                         left: smoothedGaze.x,
-                        width: '24px',
-                        height: '24px',
-                        backgroundColor: 'rgba(33, 150, 243, 0.5)',
-                        border: '3px solid #2196f3',
+                        width: '20px',
+                        height: '20px',
+                        backgroundColor: 'rgba(33, 150, 243, 0.2)',
+                        border: '2px solid #2196f3',
                         borderRadius: '50%',
                         transform: 'translate(-50%, -50%)',
-                        boxShadow: '0 0 10px rgba(33, 150, 243, 0.8)'
+                        boxShadow: '0 0 8px rgba(33, 150, 243, 0.4)',
+                        transition: 'opacity 0.2s',
+                        opacity: targetActivated ? 0.5 : 1
                     }} 
                 />
             )}
