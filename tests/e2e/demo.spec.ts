@@ -10,7 +10,7 @@ test.describe('Webcam ET Light demo smoke', () => {
         await demoApp.goto();
         await demoApp.waitForTrackerReady();
 
-        await expect(page.getByRole('heading', { name: 'RealEye — Webcam EyeTracker Light' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Gaze Glider' })).toBeVisible();
         await expect(page.getByTestId('tracker-status-bar')).toBeVisible();
         await expect(page.getByTestId('webcam-container')).toBeVisible();
         await expect(page.getByTestId('webcam-select')).toBeVisible();

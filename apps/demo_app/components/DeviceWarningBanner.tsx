@@ -61,7 +61,7 @@ export const DeviceWarningBanner: React.FC = () => {
             <div className="device-warning-content">
                 <strong>Desktop device recommended</strong>
                 <p>
-                    This eye-tracker demo works best on desktop or laptop computers with a fixed webcam.
+                    This eye-tracker works best on desktop or laptop computers with a fixed webcam.
                     Mobile devices are not optimized — calibration requires clicking small targets across
                     the screen, and accuracy will be significantly reduced.
                 </p>

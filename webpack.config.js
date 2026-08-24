@@ -55,7 +55,7 @@ module.exports = (env, argv) => {
     plugins: [
         new HtmlWebpackPlugin({
             template: './apps/demo_app/index.html',
-            title: 'RealEye Webcam EyeTracker Light Open Demo',
+            title: 'Gaze Glider',
             // Inject <base> tag for GitHub Pages project sites
             base: argv.mode === 'production' ? repoBasePath + '/' : '/',
         }),

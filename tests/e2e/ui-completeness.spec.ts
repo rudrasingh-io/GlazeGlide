@@ -21,7 +21,7 @@ test.describe('Demo app UI completeness', () => {
         await demoApp.waitForTrackerReady();
 
         // Header
-        await expect(page.getByRole('heading', { name: 'RealEye — Webcam EyeTracker Light' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Gaze Glider' })).toBeVisible();
         await expect(page.getByTestId('tracker-status-bar')).toBeVisible();
 
         // Status dot (empty span with CSS sizing, so check for existence + attribute instead of visibility)
