@@ -1,94 +1,77 @@
-# Glaze Glide — App Documentation
+# Glaze Glide — Demo App Documentation
 
-This React-based web application demonstrates the Glaze Glide interactive application, providing an intuitive interface for calibration, real-time gaze tracking visualization, and hands-free dwell interaction.
+This React 18 + TypeScript application showcases the Glaze Glide eye-tracking pipeline: explicit camera consent, environmental readiness validation, 17-point calibration, real-time gaze visualization, 2D Kalman smoothing, dwell-based hands-free interaction, and live diagnostics.
 
 ## Main Features
 
-- **Webcam interface**: Connects to your standard computer webcam with full privacy controls.
-- **Environmental readiness**: Ensures lighting and positioning are adequate before calibration.
-- **Calibration**: A 17-point interactive setup wizard to map your eye movements.
-- **Gaze tracking**: Real-time cursor visualization indicating where you are looking.
-- **Kalman smoothing**: Algorithms applied to smooth the gaze cursor and reduce tracking jitter.
-- **Dwell interaction**: Trigger interactions by holding your gaze on a target.
-- **Diagnostics**: Technical info panel showing frame rate, prediction speed, and calibration metrics.
-- **Reset/recalibration**: Allows users to quickly restart their session if accuracy drifts.
+- **Opt-in Webcam Interface**: Camera stays off on page load until the user explicitly clicks **Start Camera**.
+- **Environmental Readiness Gate**: Validates active stream dimensions, face confidence ($\ge 0.5$), centered face framing (25%–75% bounds), and normalized head pose ($\le 0.25\text{ rad}$ yaw/pitch) prior to calibration.
+- **17-Point Calibration Overlay**: Interactive full-screen calibration wizard collecting multi-sample eye crops across corners, edges, center, and intermediate grid points.
+- **Real-Time Gaze Visualization**: Live raw gaze indicator, optional animated gaze trail (lazy-loaded), face bounding-box overlay, and click-vs-gaze accuracy lines.
+- **Kalman Smoothing & Dwell Interaction**: `KalmanFilter2D` stabilizes gaze predictions while `DwellManager` tracks continuous visual attention (`1000 ms` dwell duration, `200 ms` grace period, `40 px` tolerance) to activate on-screen targets hands-free.
+- **Diagnostics & Settings**: Collapsible controls for GPU/WebGL vs. CPU/WASM inference, VIDEO vs. IMAGE mode, max camera resolution (VGA to 4K), live eye-crop canvases, sampling rate (Hz), and frame processing latency (ms).
 
 ## Technical Info Panel (Diagnostics)
 
-The **Technical Info Panel** provides a collapsible view of three categories:
+The collapsible **Diagnostics** section displays live telemetry:
 
-### Webcam
-- **Resolution**: Native camera resolution from the video element.
-- **Frame Rate**: Camera FPS from MediaStream track settings.
-- **Device**: Selected camera device label.
-
-### Eye Tracker
-- **State**: Current tracker state (Not Initialized, Ready, Calibrated, Error).
-- **Inference**: GPU vs CPU.
-- **Face Mode**: Video tracking vs Image frame-by-frame.
-- **Calibration**: Number of calibration points.
-
-### Runtime
-- **Process Frame**: Average frame processing time.
-- **Sampling Rate**: Gaze prediction frequency during tracking (Hz).
-- **Predictions**: Total gaze predictions since tracking started.
-- **Duration**: Time tracking has been active.
+- **Tracker State**: `uninitialized`, `ready`, `calibrated`, or `error`
+- **Active Delegate / Face Mode**: `GPU` vs `CPU`, `VIDEO` vs `IMAGE`
+- **Webcam Resolution & FPS**: Native video dimensions and track frame rate
+- **Process Frame & Sampling Rate**: Rolling average frame latency (ms) and prediction frequency (Hz)
+- **Regression Input**: Raw and processed left/right eye crop canvases
 
 ## Architecture
 
-### Component Structure
-
-```
+```text
 apps/demo_app/
-├── index.html                    # HTML entry point
-├── index.tsx                     # React app bootstrap
-├── App.tsx                       # Main application component
+├── index.html                        # HTML entry point
+├── index.tsx                         # React bootstrap (and E2E mode installer)
+├── App.tsx                           # Main state machine, video/tracking loops & layout
 ├── components/
-│   ├── CalibrationOverlay.tsx    # Calibration UI and flow control
-│   ├── ClickAccuracyOverlay.tsx  # Click vs gaze accuracy lines
-│   ├── FaceOverlay.tsx           # Face detection bounding box overlay
-│   ├── GazeTrail.tsx             # Animated gaze trail effect
-│   ├── GazeVisualization.tsx     # Real-time gaze point display
-│   ├── Settings.tsx              # Inference device, mode, resolution settings
-│   ├── TrackerInfoPanel.tsx      # Technical info panel (diagnostics)
-│   ├── WebcamPreview.tsx         # Webcam video feed component
-│   └── WebcamSelector.tsx        # Camera device selector
+│   ├── CalibrationOverlay.tsx        # 17-point calibration UI & sample capture
+│   ├── ClickAccuracyOverlay.tsx      # Click vs. gaze error measurement lines
+│   ├── DeviceWarningBanner.tsx       # Mobile/touch compatibility banner
+│   ├── DevToolbar.tsx                # Developer calibration/debug controls
+│   ├── EnvironmentalReadiness.tsx    # Pre-calibration readiness checklist card
+│   ├── FaceOverlay.tsx               # Face bounding-box & keypoint overlay
+│   ├── GazeInteraction.tsx           # Kalman-smoothed cursor & dwell target UI
+│   ├── GazeTrail.tsx                 # Lazy-loaded animated gaze trail
+│   ├── GazeVisualization.tsx         # Real-time raw gaze dot
+│   ├── Settings.tsx                  # Delegate, mode & resolution selectors
+│   ├── TrackerInfoPanel.tsx          # Collapsible technical diagnostics panel
+│   ├── WebcamPreview.tsx             # MediaStream video preview & frozen frame canvas
+│   └── WebcamSelector.tsx            # Camera device switcher
+├── utils/
+│   ├── DwellManager.ts               # Dwell progress, grace period & tolerance logic
+│   ├── KalmanFilter.ts               # 1D & 2D Kalman smoothing filters
+│   └── environmentalReadiness.ts     # Face centering & head-pose readiness evaluator
+├── testing/
+│   ├── DemoE2EStaticHarness.tsx      # Deterministic UI harness for Playwright E2E
+│   ├── DemoE2ETracker.ts             # Synthetic face/gaze tracker for E2E
+│   ├── e2eConfig.ts                  # URL-driven E2E test configuration
+│   └── installRealCameraTestMode.ts  # Virtual camera MediaStream bridge
 └── styles/
-    └── main.css                  # Application styling
+    ├── main.css                      # Application styling & CSS variables
+    └── dev-toolbar.css               # Developer toolbar styling
 ```
 
 ## Application Flow
 
-1. **Initialization**: The application loads the required models (no camera permission prompt yet).
-2. **Explicit Camera Start**: User clicks **Start Camera** to begin the webcam interface.
-3. **Environmental Readiness**: Face is detected and positioning is verified.
-4. **Calibration**: The user performs the 17-point calibration sequence.
-5. **Tracking**: The application tracks gaze continuously with Kalman smoothing applied.
-6. **Dwell Interaction**: The user can activate on-screen elements by dwelling their gaze on them.
-7. **Reset/Recalibration**: The user can reset the system or recalibrate at any time.
+1. **Initialization**: `WebcamETLight` loads MediaPipe Face Landmarker without requesting camera permissions.
+2. **Explicit Camera Start**: User clicks **Start Camera**, triggering `getUserMedia` and preview streaming.
+3. **Environmental Readiness**: Face detection runs continuously; `evaluateEnvironmentalReadiness()` checks camera framing and head orientation.
+4. **Calibration**: User completes the 17-point calibration sequence (`tracker.calibrate(samples)`).
+5. **Tracking & Dwell Interaction**: `predictWithDetection()` produces CSS-pixel gaze coordinates, smoothed by `KalmanFilter2D` and evaluated by `DwellManager` for hands-free target activation.
+6. **Reset / Recalibration**: Users can toggle tracking, recalibrate, or reset state at any time.
 
-## Running the App
+## Running & Testing
 
 ```bash
-# From project root
 npm install
-npm run dev
+npm run dev          # Starts webpack-dev-server at http://localhost:8089
+npm run test:e2e     # Runs 22 deterministic Playwright E2E tests
+npm run test:css     # Runs 7 CSS rendering verification tests
 ```
 
-Opens at http://localhost:8089
-
-## Testing
-
-The deterministic browser suite lives in `../../tests/e2e/` and is the default Playwright gate:
-- `demo.spec.ts` — smoke coverage and stable test API checks.
-- `camera-state.spec.ts` — virtual camera switching and face/no-face state coverage.
-- `camera-permissions.spec.ts` — denied and prompted permission handling.
-- `calibration-flow.spec.ts` — full 17-point calibration, tracking, and reset flows.
-
-In automated E2E mode, the app boots through a test installer and renders a dedicated deterministic harness so browser automation can validate the behavior without depending on live webcam hardware.
-
-## Code Review Criteria
-
-When reviewing changes in this app:
-- Preserve calibration flow, CSS-pixel gaze visualization, browser compatibility, and local-only processing guarantees together.
-- Ensure all automated tests pass before merging.
+In automated E2E mode (`PW_TEST=1`), the app boots with `@realeye-io/realtesting-camera` virtual camera streams and `DemoE2ETracker` so browser automation validates calibration, permissions, face-loss recovery, and UI state deterministically without physical webcam hardware.

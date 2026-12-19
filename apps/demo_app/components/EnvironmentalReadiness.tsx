@@ -16,7 +16,7 @@ export const EnvironmentalReadiness: React.FC<EnvironmentalReadinessProps> = ({
     faceDetection,
 }) => {
     const readiness = evaluateEnvironmentalReadiness(isPreviewStarted, videoDimensions, faceDetection);
-    const { cameraReady, faceDetected, faceCentered, headPositionGood, isReady, notReadyReason } = readiness;
+    const { cameraReady, faceDetected, faceCentered, headPositionGood, isReady } = readiness;
 
     const resolutionText = videoDimensions ? `${videoDimensions.width} × ${videoDimensions.height}` : 'N/A';
     const fpsText = webcamFps ? `${webcamFps} FPS` : 'N/A';
@@ -32,7 +32,7 @@ export const EnvironmentalReadiness: React.FC<EnvironmentalReadinessProps> = ({
             
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 16px 0', fontSize: '14px', lineHeight: '1.5' }}>
                 <li style={{ color: cameraReady ? '#4caf50' : '#f44336' }}>
-                    {cameraReady ? '✓' : '⚠'} Camera ready
+                    {cameraReady ? '✓ Camera ready' : '⚠ Camera not started'}
                 </li>
                 <li style={{ color: faceDetected ? '#4caf50' : '#f44336' }}>
                     {faceDetected ? '✓ Face detected' : '⚠ Face not detected'}

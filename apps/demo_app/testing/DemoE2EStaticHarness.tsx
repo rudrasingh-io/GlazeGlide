@@ -298,7 +298,7 @@ const DemoE2ECalibrationOverlay: React.FC<{
         );
     };
 
-export const DemoE2EStaticHarness: React.FC<{ appVersion: string }> = ({ appVersion }) => {
+export const DemoE2EStaticHarness: React.FC<{ appVersion: string }> = ({ appVersion: _appVersion }) => {
     const demoConfig = getDemoE2EConfig();
     const permissionMode = getPermissionMode();
     const tracker = useMemo(

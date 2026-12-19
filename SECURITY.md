@@ -7,9 +7,9 @@ Glaze Glide is designed with privacy as a core principle:
 - **All processing is local** — face detection, landmark extraction, feature computation, and gaze prediction happen entirely in your browser.
 - **No data exfiltration** — no video frames, model parameters, predictions, or telemetry are sent to any external server.
 - **Opt-in camera access** — the demo app requests camera permissions only after an explicit user click (the "Start Camera" button). The library itself does not auto-start cameras.
-- **No network dependencies** — MediaPipe models are hosted locally; no CDN or remote model loading.
+- **Local inference & zero video transmission** — MediaPipe model weights and WASM assets load from CDN by default (or from local `public/models/` via `npm run download-models` for offline/self-hosted setups); no video or user data ever leaves the browser.
 
-For more details, see the [User Manual](USER_MANUAL.md) FAQ section.
+For more details, see the [User Manual](USER_MANUAL.md#faq) FAQ section.
 
 ## Reporting a Vulnerability
 
@@ -43,5 +43,6 @@ Both are well-maintained, widely-used packages. Keep dependencies up to date by 
 
 | Version | Supported |
 |---------|-----------|
+| 1.1.x   | ✅ Yes    |
 | 1.0.x   | ✅ Yes    |
 | < 1.0   | ❌ No     |

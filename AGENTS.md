@@ -28,7 +28,7 @@ Project documentation lives in `README.md` and app docs under `apps/<app_name>_a
 - No external eye-tracking libraries (e.g., WebGazer).
 - Use `@mediapipe/tasks-vision` for face detection only.
 - Implement ridge regression and matrix math from scratch in TypeScript.
-- Host MediaPipe model files locally (not CDN).
+- Support local MediaPipe model hosting via `npm run download-models` and `modelPath`/`wasmPath` configuration (CDN URLs are used as zero-setup defaults).
 
 ## Testing Requirements
 - Unit tests for matrix math and feature extraction.
@@ -61,6 +61,11 @@ npm run test:e2e
 Default local validation:
 ```
 npm test
+```
+
+Typecheck:
+```
+npm run typecheck
 ```
 
 Lint:

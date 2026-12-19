@@ -1180,7 +1180,7 @@ export const App: React.FC = () => {
                                 </span>
                             )}
                             {!isPreviewStarted && trackerState !== TrackerState.Uninitialized && trackerState !== TrackerState.Error && (
-                                <span style={{ color: '#90caf9' }} data-testid="preview-not-started-hint">
+                                <span style={{ color: '#1d4ed8', fontWeight: 500 }} data-testid="preview-not-started-hint">
                                     Click Start Camera to begin preview
                                 </span>
                             )}
@@ -1382,8 +1382,8 @@ export const App: React.FC = () => {
                 </Suspense>
             )}
 
-            {/* Performance stats - fixed position bottom right (hidden during calibration) */}
-            {!isCalibrating && (
+            {/* Performance stats - fixed position bottom right (hidden during calibration or when empty) */}
+            {!isCalibrating && (videoResolution || processingAvgMs !== null || samplingRate > 0) && (
                 <div className="perf-stats-overlay">
                     {videoResolution && (
                         <div className="perf-stats-webcam">

@@ -65,3 +65,14 @@ If you notice the gaze cursor is drifting or no longer aligns accurately with wh
 3. Perform the calibration again while maintaining your new, comfortable posture.
 
 If you simply want to stop the tracker entirely, you can reset the system to its initial state.
+
+## FAQ
+
+- **Does Glaze Glide send my webcam video to a server?**  
+  No. All face detection, calibration regression, Kalman smoothing, and gaze predictions run locally inside your browser. Only static MediaPipe model/WASM files are fetched on initial load (and those can also be self-hosted via `npm run download-models`).
+- **Why is the Start Calibration button disabled?**  
+  Check the **Environmental Readiness** panel in the left sidebar. Ensure your camera is started, your face is centered in the frame, and you are looking directly toward the screen in Landmarker mode.
+- **Why does the gaze cursor drift over time?**  
+  Significant changes in head distance, posture, or room lighting after calibration can shift predictions. Click **Recalibrate** to refresh the 17-point model for your current posture.
+- **How long do I need to look at a target to activate it?**  
+  Hold your gaze on the target for **1 second (1000 ms)**. A short `200 ms` grace period prevents accidental resets from natural blinks.

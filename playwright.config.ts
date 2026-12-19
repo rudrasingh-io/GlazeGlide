@@ -22,7 +22,7 @@ export default defineConfig({
         headless: true,
     },
     webServer: {
-        command: 'PW_TEST=1 npm run dev',
+        command: 'npm run dev',
         url: `http://localhost:${process.env.REIO_WEBCAM_ET_LIGHT_PORT ?? 8089}`,
         reuseExistingServer: !process.env.CI,
         timeout: 90_000,

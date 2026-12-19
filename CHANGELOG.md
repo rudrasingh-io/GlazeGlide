@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] — 2026-08-24
+
+### ✨ Glaze Glide MVP
+
+- **Environmental Readiness Gate** (`EnvironmentalReadiness.tsx`, `environmentalReadiness.ts`) — pre-calibration validation for active camera frames, face confidence ($\ge 0.5$), centered face framing (25%–75%), and normalized head-pose orientation.
+- **2D Kalman Smoothing** (`KalmanFilter.ts`) — decoupled X/Y Kalman filtering to stabilize gaze cursor jitter during live tracking.
+- **Dwell Interaction Engine** (`DwellManager.ts`, `GazeInteraction.tsx`) — hands-free target activation (`1000 ms` dwell, `200 ms` grace period, `40 px` spatial tolerance, `500 ms` sustained-face-loss reset) backed by 13 Vitest unit tests.
+- **Workspace UI Polish** — updated Glaze Glide branding, readable status hints, conditional telemetry overlay, and interactive diagnostics.
+- **Cross-Platform Tooling & CI** — fixed Windows/POSIX Playwright `webServer` command compatibility, resolved ESLint unused-variable issues, and configured dynamic `REPO_BASE_PATH` for GitHub Pages deployment.
+
 ## [1.0.0] — 2026-06-09
 
 ### 🎉 Initial Open Source Release

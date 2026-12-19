@@ -20,7 +20,7 @@ Glaze Glide is a pure-TypeScript, browser-based webcam eye-tracker application. 
 - **Library in `lib/`** — Core eye-tracking code (no external eye-tracking libraries)
 - **Demo in `apps/demo_app/`** — React app showcasing the library ([demo docs](apps/demo_app/demo_app.md))
 - **Tests in `tests/`** — Unit (Vitest), E2E (Playwright)
-- **No server required** — Everything runs client-side, no CDN, no WebGazer
+- **No server required** — All video processing, calibration, and gaze prediction run client-side (no WebGazer or backend API)
 
 For a high-level overview, see the [README.md](README.md). For user-facing documentation, see the [User Manual](USER_MANUAL.md).
 
@@ -66,7 +66,7 @@ npm run build
 ### Project-Specific Rules
 
 - No external eye-tracking libraries (WebGazer, GazePointer, ...)
-- No CDN-hosted MediaPipe models — all models must ship locally
+- Support self-hosted MediaPipe models via `npm run download-models` and `modelPath`/`wasmPath` (CDN URLs are used as zero-setup defaults)
 - Preserve library contract: `predict() → null` on failed face detection
 - Coordinate system: `{ x, y }` in CSS pixels, origin top-left
 
