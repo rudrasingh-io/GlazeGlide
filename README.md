@@ -4,7 +4,7 @@
 
 ![Glaze Glide Workspace](public/screenshots/demo-intro.webp)
 
-> **Live Demo (GitHub Pages):** https://2007-RPS.github.io/GlazeGlide/ *(requires a desktop browser with webcam access)*
+> **Live Demo (GitHub Pages):** https://rudrasingh-io.github.io/GlazeGlide/ *(requires a desktop browser with webcam access)*
 
 ---
 
@@ -137,7 +137,7 @@ GlazeGlide/
 ## Quick Start
 
 ```bash
-git clone https://github.com/2007-RPS/GlazeGlide.git
+git clone https://github.com/rudrasingh-io/GlazeGlide.git
 cd GlazeGlide
 npm install
 npm run dev

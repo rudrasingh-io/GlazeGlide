@@ -50,11 +50,11 @@
     "license": "SEE LICENSE IN LICENSE",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/2007-RPS/GlazeGlide.git"
+        "url": "git+https://github.com/rudrasingh-io/GlazeGlide.git"
     },
-    "homepage": "https://github.com/2007-RPS/GlazeGlide",
+    "homepage": "https://github.com/rudrasingh-io/GlazeGlide",
     "bugs": {
-        "url": "https://github.com/2007-RPS/GlazeGlide/issues"
+        "url": "https://github.com/rudrasingh-io/GlazeGlide/issues"
     },
     "publishConfig": {
         "access": "public"
