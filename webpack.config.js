@@ -16,7 +16,7 @@ const resolvePort = (value, fallback) => {
 
 // Base path for GitHub Pages project sites (e.g., /repo-name).
 // Override with REPO_BASE_PATH env var (e.g., in CI).
-const repoBasePath = process.env.REPO_BASE_PATH || '/webcam-eyetracker-light-open';
+const repoBasePath = process.env.REPO_BASE_PATH || '/GlazeGlide';
 
 module.exports = (env, argv) => {
     const publicPath = argv.mode === 'production'

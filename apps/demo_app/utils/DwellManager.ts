@@ -73,6 +73,10 @@ export class DwellManager {
     this.lastUpdateMs = null;
   }
 
+  setTargetRect(targetRect: { x: number; y: number; width: number; height: number }) {
+    this.targetRect = targetRect;
+  }
+
   private resetInternal() {
     this.accumulatedMs = 0;
     this.timeOutsideStartedMs = null;

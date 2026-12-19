@@ -1,7 +1,7 @@
 {
-    "name": "@realeye-io/webcam-eyetracker-light-open",
+    "name": "glaze-glide",
     "version": "1.1.0",
-    "description": "RealEye Webcam EyeTracker Light Open — lightweight browser-based webcam eye-tracker using MediaPipe and ridge regression for gaze prediction",
+    "description": "Glaze Glide — privacy-first browser webcam eye-tracking & hands-free dwell interaction built with TypeScript, React, MediaPipe Face Landmarker, custom Ridge Regression, and 2D Kalman filtering",
     "main": "dist/lib/index.js",
     "module": "dist/lib/index.js",
     "types": "dist/lib/index.d.ts",
@@ -28,7 +28,7 @@
         "test:e2e": "playwright test --project=demo-e2e",
         "test:css": "playwright test --project=css-rendering",
         "test:e2e:demo": "playwright test --project=demo-e2e",
-        "test:screenshot": "REIO_WEBCAM_ET_LIGHT_PORT=8089 playwright test --project=screenshot-capture --config=playwright.config.ts",
+        "test:screenshot": "playwright test --project=screenshot-capture --config=playwright.config.ts",
         "test:watch": "vitest --dir tests/unit",
         "lint": "eslint lib apps tests --ext .ts,.tsx",
         "lint:fix": "eslint lib apps tests --ext .ts,.tsx --fix",
@@ -46,15 +46,15 @@
         "eyetracker",
         "computer-vision"
     ],
-    "author": "RealEye sp. z o.o.",
+    "author": "Rudra Pratap Singh",
     "license": "SEE LICENSE IN LICENSE",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/RealEye-io/webcam-eyetracker-light-open.git"
+        "url": "git+https://github.com/2007-RPS/GlazeGlide.git"
     },
-    "homepage": "https://github.com/RealEye-io/webcam-eyetracker-light-open",
+    "homepage": "https://github.com/2007-RPS/GlazeGlide",
     "bugs": {
-        "url": "https://github.com/RealEye-io/webcam-eyetracker-light-open/issues"
+        "url": "https://github.com/2007-RPS/GlazeGlide/issues"
     },
     "publishConfig": {
         "access": "public"

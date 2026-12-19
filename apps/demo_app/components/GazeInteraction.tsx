@@ -10,6 +10,20 @@ interface GazeInteractionProps {
     noFaceDetected: boolean;
 }
 
+const getTargetRect = () => {
+    const width = 200;
+    const height = 100;
+    if (typeof window === 'undefined') {
+        return { x: 50, y: 340, width, height };
+    }
+    return {
+        x: Math.max(24, window.innerWidth - width - 24),
+        y: 340,
+        width,
+        height,
+    };
+};
+
 export const GazeInteraction: React.FC<GazeInteractionProps> = ({
     rawGaze,
     isTracking,
@@ -22,8 +36,18 @@ export const GazeInteraction: React.FC<GazeInteractionProps> = ({
     const [dwellProgress, setDwellProgress] = useState(0);
     const [targetActivated, setTargetActivated] = useState(false);
     
-    const targetRect = { x: 50, y: 50, width: 200, height: 100 };
+    const [targetRect, setTargetRect] = useState(getTargetRect);
     const dwellManagerRef = useRef(new DwellManager(targetRect, 1000));
+
+    useEffect(() => {
+        const handleResize = () => {
+            const nextRect = getTargetRect();
+            setTargetRect(nextRect);
+            dwellManagerRef.current.setTargetRect(nextRect);
+        };
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     // Reset on state changes (do NOT reset on noFaceDetected to prevent jitter/glitter)
     useEffect(() => {
@@ -81,8 +105,9 @@ export const GazeInteraction: React.FC<GazeInteractionProps> = ({
             {/* Gaze Interaction Status Panel */}
             <div style={{
                 position: 'absolute',
-                top: '20px',
-                right: '20px',
+                top: `${targetRect.y + targetRect.height + 16}px`,
+                left: `${targetRect.x}px`,
+                width: `${targetRect.width}px`,
                 backgroundColor: 'rgba(255, 255, 255, 0.95)',
                 padding: '12px 16px',
                 borderRadius: '8px',
@@ -91,7 +116,6 @@ export const GazeInteraction: React.FC<GazeInteractionProps> = ({
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '8px',
-                minWidth: '180px',
                 fontFamily: 'system-ui, -apple-system, sans-serif'
             }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', fontWeight: 600, color: '#333' }}>

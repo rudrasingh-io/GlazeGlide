@@ -25,6 +25,7 @@
 
 import path from 'path';
 import fs from 'fs';
+import sharp from 'sharp';
 import { test, expect } from './fixtures/demo';
 
 const OUTPUT_DIR = path.resolve(process.cwd(), 'test-results/generated-screenshots');
@@ -200,7 +201,10 @@ test.describe('Screenshot capture for demo docs', () => {
         ];
 
         for (const filename of filenames) {
-            fs.copyFileSync(path.join(OUTPUT_DIR, filename), path.join(PUBLIC_OUTPUT_DIR, filename));
+            const webpName = filename.replace(/\.png$/, '.webp');
+            await sharp(path.join(OUTPUT_DIR, filename))
+                .webp({ quality: 90 })
+                .toFile(path.join(PUBLIC_OUTPUT_DIR, webpName));
         }
     });
 });
